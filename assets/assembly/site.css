@@ -72,3 +72,13 @@ html{scroll-padding-top:80px}
 .results a+a{padding-left:3vw}
 .results b{font-size:5.2vw}
 }
+.city{display:flex;flex-direction:column;justify-content:end;position:relative;isolation:isolate;overflow:hidden;background:#203944;aspect-ratio:2.5;padding:24px;margin-bottom:24px}
+.city canvas,.city:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.city:after{content:"";background:linear-gradient(25deg,#101114 5%,transparent 80%)}
+.city strong{font:600 clamp(24px,2.5vw,42px) Bricolage;letter-spacing:-.04em}
+.city span{font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .city canvas{transition:transform .9s}
+ .city:hover canvas,.city:focus-visible canvas{transform:scale(1.12)}
+}
+@media(max-width:760px){.city{padding:16px;aspect-ratio:auto;height:clamp(155px,40vw,260px)}}
