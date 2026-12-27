@@ -85,14 +85,29 @@
 <section id="projects" class="projects section" aria-labelledby="projects-h" data-sc-act="flow">
  <div class="section-top"><h2 id="projects-h">Selected work</h2><p>A few things I helped move forward.<br>Save what’s relevant. We can talk about it.</p></div>
  <article class="exhibit" data-project="Accessible commerce">
-  <div class="exhibit-art accessibility-art" data-entrance><div class="audit-caption micro">Accessibility audit / silpo.ua</div><div class="audit-score"><span>60</span><b>↗</b><strong>95</strong></div><p>The score moved.<br>So did the experience.</p><div class="audit-foot"><span>ARIA · focus order · live regions</span><a href="https://www.youtube.com/watch?v=0P4A7sZnVRE" target="_blank" rel="noopener">Watch walkthrough ↗</a></div></div>
+  <div class="exhibit-art accessibility-art" data-entrance><div class="audit-caption micro">Accessibility audit / silpo.ua</div><div class="audit-score"><span>60</span><b>↗</b><strong>95</strong></div>
+   <div class="compare" role="group" aria-label="Audit score">
+    <button aria-pressed="false">Before</button><button aria-pressed="true">After</button>
+   </div>
+   <div class="meter"><i></i></div>
+   <output id="score">After fixes · 95 / 100</output><div class="audit-foot"><span>ARIA · focus order · live regions</span><a href="https://www.youtube.com/watch?v=0P4A7sZnVRE" target="_blank" rel="noopener">Watch walkthrough ↗</a></div></div>
   <div class="exhibit-copy"><div class="project-kind">Product engineering / Accessibility</div><h3>Shopping with a screen reader</h3><p>An automated score only tells part of the story. I spent three months validating the header, cart and search with a blind user, fixing real screen-reader and keyboard bugs.</p><dl><div><dt>Outcome</dt><dd>Accessibility audit: 60 → 95</dd></div><div><dt>Work</dt><dd>ARIA, focus order, live-region fixes</dd></div></dl><button class="save" type="button" data-save="Accessible commerce" aria-pressed="false">+ Add to shortlist</button></div>
  </article>
  <article id="shuba" class="exhibit exhibit-reverse" data-project="Recipes to orders">
-  <div class="exhibit-art recipe-art" data-entrance><div class="micro">Shuba × Silpo / 2024</div><div class="recipe-chain"><span>Recipe</span><b>↓</b><span>Ingredients</span><b>↓</b><span class="order">Your basket ↗</span></div><div class="recipe-foot"><strong>~10%</strong><p>of visitors arriving from Shuba<br>make a purchase</p></div></div>
+  <div class="exhibit-art recipe-art" data-entrance><div class="micro">Shuba × Silpo / 2024</div>
+   <div class="basket-demo">
+    <h3>Tomato pasta</h3><p>Sample recipe · Select ingredients</p>
+    <div class="ingredients"><button aria-pressed="false">Pasta</button><button aria-pressed="false">Tomatoes</button><button aria-pressed="false">Basil</button></div>
+    <output id="basket">Basket · 0 of 3</output>
+   </div><div class="recipe-foot"><strong>~10%</strong><p>of visitors arriving from Shuba<br>make a purchase</p></div></div>
   <div class="exhibit-copy"><div class="project-kind">Product engineering / Integration</div><h3>From recipe to basket</h3><p>I designed and built the link from recipes on shuba.life to a shopping list on silpo.ua, with a product carousel for each ingredient.</p><dl><div><dt>Outcome</dt><dd>~10% of arriving visitors purchase</dd></div><div><dt>Flow</dt><dd>Recipe → ingredients → product selection</dd></div></dl><div class="exhibit-actions"><button class="save" type="button" data-save="Recipes to orders" aria-pressed="false">+ Add to shortlist</button><a href="https://www.youtube.com/watch?v=rJ2_WVpQato" target="_blank" rel="noopener">Watch walkthrough ↗</a></div></div>
  </article>
  <div class="impact-strip"><p>More from the same work</p><div><strong>900K</strong><span>Monthly organic visits<br>silpo.ua</span></div><div><strong>+40%</strong><span>Core Web Vitals<br>LCP and FCP improvements</span></div><div><strong>×32</strong><span>Recipe page views<br>+31% conversion to orders</span></div></div>
+ <div class="race">
+  <div><strong>Page load comparison</strong><p>Illustration only · No measured timings</p></div>
+  <div class="tracks"><span>Before</span><i></i><span>After</span><i></i></div>
+  <button>Run demo ↻</button>
+ </div>
 </section>
 <section id="person" class="person section" aria-labelledby="person-h" data-sc-act="flow">
  <figure class="portrait"><img id="portrait" src="assets/video/snap-poster.jpg" alt="Dmytro Bilukha" width="560" height="746" loading="lazy"><figcaption>Vinnytsia, Ukraine<br>Remote or relocation</figcaption></figure>
@@ -103,6 +118,7 @@
   <canvas aria-hidden="true"></canvas>
   <strong>Vinnytsia Live ↗</strong><span>Explore the city in 3D</span>
  </a>
+ <button class="night" aria-pressed="false">Night mode</button>
  <details><summary><span>deye-cli</span><small>Solar energy</small></summary><div><p>Manage Deye solar inverters from the terminal using the official DeyeCloud API.</p><a href="https://github.com/MIt9/deye-cli">View repository ↗</a><button data-save="deye-cli" class="save" type="button" aria-pressed="false">+ Add to shortlist</button></div></details>
  <details><summary><span>bambu-p2s-cli</span><small>3D printing</small></summary><div><p>Slice models and monitor a Bambu Lab P2S printer from the terminal.</p><a href="https://github.com/MIt9/bambu-p2s-cli">View repository ↗</a><button data-save="bambu-p2s-cli" class="save" type="button" aria-pressed="false">+ Add to shortlist</button></div></details>
  <details open><summary><span>kie-media-cli</span><small>Generative media</small></summary><div><p>A CLI for generating images, video and audio through the KIE API.</p><a href="https://github.com/MIt9/kie-media-cli" target="_blank" rel="noopener">View repository ↗</a><button data-save="kie-media-cli" class="save" type="button" aria-pressed="false">+ Add to shortlist</button></div></details>

@@ -46,28 +46,51 @@ if (!customElements.get('bilukha-footer')) customElements.define('bilukha-footer
     }
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let x=-100, y=0, start, visible=false, frame;
+    const state = dots.map(()=>({dx:0,dy:0,vx:0,vy:0}));
+    let previous=0;
     const draw = now => {
-      frame = 0;
-      const t = reduced.matches ? 1 : Math.min(1,(now-start)/1450);
+      frame=0;
+      if(!visible) return;
+      const dt=Math.min(2,(now-previous)/16.67);
+      previous=now;
+      const t=reduced.matches?1:Math.min(1,(now-start)/1450);
+      let moving=false;
       ctx.clearRect(0,0,240,60);
-      for(const [u,v,alpha] of dots){
-        const wave = Math.max(0,1-Math.abs(u-310*t+35)/34);
-        const glow = reduced.matches ? 0 : Math.max(wave,1-Math.hypot(x-u,y-v)/27);
-        ctx.fillStyle = 'rgb('+(105+150*glow)+','+(84+39*glow)+',70)';
+      dots.forEach(([u,v,alpha],i)=>{
+        const dot=state[i];
+        const dist=Math.hypot(u-x,v-y);
+        const force=reduced.matches?0:Math.max(0,1-dist/24)**2;
+        const wave=Math.max(0,1-Math.abs(u-310*t+35)/34);
+        const pull=force*16/Math.max(1,dist);
+        const damping=.76**dt;
+        dot.vx=(dot.vx+((u-x)*pull-dot.dx)*.105*dt)*damping;
+        dot.vy=(dot.vy+((v-y)*pull-dot.dy)*.105*dt)*damping;
+        dot.dx+=dot.vx*dt;
+        dot.dy+=dot.vy*dt;
+        if(reduced.matches) dot.dx=dot.dy=dot.vx=dot.vy=0;
+        if(Math.abs(dot.vx)+Math.abs(dot.vy)>.005) moving=true;
+        const glow=Math.max(wave,Math.sqrt(force));
+        ctx.fillStyle='rgb('+(105+150*glow)+','+(84+39*glow)+',70)';
         ctx.beginPath();
-        ctx.arc(u+.5,v+.5-2*glow,.48*Math.sqrt(alpha),0,Math.PI*2);
+        ctx.arc(u+.5+dot.dx,v+.5+dot.dy-2*wave,.48*Math.sqrt(alpha),0,Math.PI*2);
         ctx.fill();
-      }
-      if(t<1 && visible) schedule();
+      });
+      if(t<1 || moving) schedule();
     };
-    const schedule = () => { if(!frame) frame=requestAnimationFrame(draw); };
-    canvas.onpointermove = e => {
-      if(reduced.matches || e.pointerType==='touch') return;
+    const schedule=()=>{if(!frame) frame=requestAnimationFrame(draw)};
+    let release;
+    canvas.onpointerdown=canvas.onpointermove=e=>{
+      clearTimeout(release);
+      if(reduced.matches) return;
       x=e.offsetX*240/canvas.clientWidth;
       y=e.offsetY*240/canvas.clientWidth;
       schedule();
     };
-    canvas.onpointerleave = () => {x=-100;schedule()};
+    const reset=()=>{x=-100;schedule()};
+    canvas.onpointercancel=reset;
+    canvas.onpointerleave=e=>{if(e.pointerType!=='touch') reset()};
+    canvas.onpointerup=e=>{if(e.pointerType==='touch') release=setTimeout(reset,160)};
+    reduced.addEventListener('change',schedule);
     const size = new ResizeObserver(()=>{
       canvas.width=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
       canvas.height=canvas.width/4;
@@ -80,7 +103,7 @@ if (!customElements.get('bilukha-footer')) customElements.define('bilukha-footer
       if(visible){start=performance.now();schedule()}
     });
     observer.observe(canvas);
-    this.cleanup=()=>{observer.disconnect();size.disconnect();cancelAnimationFrame(frame)};
+    this.cleanup=()=>{clearTimeout(release);observer.disconnect();size.disconnect();cancelAnimationFrame(frame);reduced.removeEventListener('change',schedule)};
   }
   disconnectedCallback(){this.cleanup?.()}
 });

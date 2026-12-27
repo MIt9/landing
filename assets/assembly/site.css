@@ -82,3 +82,33 @@ html{scroll-padding-top:80px}
  .city:hover canvas,.city:focus-visible canvas{transform:scale(1.12)}
 }
 @media(max-width:760px){.city{padding:16px;aspect-ratio:auto;height:clamp(155px,40vw,260px)}}
+.projects button:not(.save),.night{border:1px solid currentColor;background:transparent;color:inherit;border-radius:30px;padding:10px 16px;font-size:14px}
+.projects button:focus-visible{outline-color:currentColor}
+.audit-score{margin-top:clamp(28px,5vw,85px)}
+.compare,.ingredients{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.projects .compare button[aria-pressed=true]{background:#d6efac;color:#242b24}
+.meter,.tracks i{display:block;height:8px;border-radius:10px;background:#ffffff30;overflow:hidden}
+.meter i,.tracks i:after{content:"";display:block;background:#d6efac;height:100%;transform-origin:left;transform:scaleX(.95)}
+#score{display:block;margin:12px 0 110px}
+.basket-demo{margin:clamp(32px,5vw,85px) 0 115px}
+.basket-demo p,.race p{font-size:13px;margin-top:8px}
+.projects .ingredients button[aria-pressed=true]{background:#191b19;color:white}
+.ingredients button:before{content:"+ "}
+.ingredients button[aria-pressed=true]:before{content:"✓ "}
+#basket{display:block;padding:15px;background:#fff4df;text-align:center;border-radius:8px;font-weight:600}
+.race{margin-top:44px;border-top:1px solid #aaa;padding-top:30px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.tracks{flex:1 1 240px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;font-size:14px}
+.tracks i{background:#ccc}
+.tracks.show-values:after{content:"Illustrative load time · 100 vs 60 units";grid-column:1/-1}
+.tracks i:after{transform:none;background:#555}
+.tracks i:last-child:after{background:#c64119;transform:scaleX(.6)}
+.night{margin-bottom:22px}
+.night[aria-pressed=true]{color:#ffd89a}
+@media(prefers-reduced-motion:no-preference){
+ .meter i{transition:transform .35s ease-out}
+ .headshot img{transition:transform .35s ease-out;transform:translate(calc(-.65 * var(--pointer-x,0px)),var(--lift,0px))}
+ .headshot svg{translate:0 calc(-1 * var(--lift,0px));transition:transform .35s ease-out,translate .35s ease-out}
+ .tracks.running i:after{animation:load-bar 1.5s linear}
+ .tracks.running i:last-child:after{animation-duration:.9s}
+ @keyframes load-bar{from{transform:scaleX(0)}}
+}
