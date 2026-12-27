@@ -8,14 +8,7 @@
  function paint(){
   queued=false;
   if(reduced.matches)return;
-  const rect=arrival.getBoundingClientRect();
-  if(rect.bottom>0){
-   const p=Math.max(0,Math.min(1,-rect.top/rect.height));
-   arrival.style.setProperty('--object-y',`${p*95}px`);
-   arrival.style.setProperty('--object-rotate',`${-8+p*16}deg`);
-   arrival.style.setProperty('--type-y',`${p*-40}px`);
-   arrival.style.setProperty('--label-y',`${p*-70}px`);
-  }
+  // The portrait sequence runs only while the experience section is visible.
   const r=person.getBoundingClientRect();
   if(r.top<innerHeight&&r.bottom>0){
    const p=Math.max(0,Math.min(1,(innerHeight*.4-r.top)/(innerHeight*.8)));
@@ -39,7 +32,11 @@
  } catch { /* The shortlist remains usable when browser storage is unavailable. */ }
  function update(announce){
   try { sessionStorage.setItem(storageKey,JSON.stringify([...selected])); } catch { /* Memory-only selection is sufficient. */ }
-  document.querySelectorAll('[data-count]').forEach(e=>e.textContent=selected.size);
+  document.querySelectorAll('[data-count]').forEach(e=>{
+   e.hidden = selected.size === 0;
+   e.textContent = selected.size;
+   e.setAttribute('aria-label', selected.size + ' shortlisted');
+  });
   saves.forEach(button=>{const active=selected.has(button.dataset.save);button.setAttribute('aria-pressed',String(active));button.textContent=active?'✓ Added to shortlist':'+ Add to shortlist'});
   list.replaceChildren();
   selected.forEach(name=>{const li=document.createElement('li'),text=document.createElement('span'),remove=document.createElement('button');text.textContent=name;remove.textContent='×';remove.type='button';remove.setAttribute('aria-label',`Remove ${name}`);remove.addEventListener('click',()=>{selected.delete(name);update(true);(list.querySelector('button')||document.querySelector('#contact-cta')).focus()});li.append(text,remove);list.append(li)});
